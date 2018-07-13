@@ -14,11 +14,38 @@ Welcome to the arm-mbed-bootloader wiki!
 |                     |
 |                     |
 | - - - - - - - - - - |
-| Application header  |
+| application header  |
 +—————————————————————+   App. first address
 |  fw - certificates  |
 | - - - - - - - — - - |
 |   mbed-bootloader   |
 |                     |
 +---------------------+   First address of flash
+```
+#### Boot flow
+```
++————————————-—--+
+| 1 check hw     |
+|   init env.    |
++————————————--——+
+         |
+         V
++—————————————-—-+
+| 2  read boot   |
+|    status      |
++———————————-————+
+         |
+         V
++——————————————--+
+| 3  read active |
+|    fw heade    |
++——————————————-—+
+         |
+         V
++——————————————--+         +——————————————--+
+| 4  check for   |         | 4b verify sign |
+|    new fw      |  NEW -> |    read header | 
+|                |         |                |
++——————————————-—+         +————————————————+
+
 ```
