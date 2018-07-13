@@ -47,5 +47,13 @@ Welcome to the arm-mbed-bootloader wiki!
 |    new fw      |  NEW -> |    read header | 
 |                |         |                |
 +——————————————-—+         +————————————————+
+         | NO                       ^
+         v                          |
++——————————————--+         +——————————————--+
+| 5 check loaded |         | 5b check for   |
+|   fw           |  BAD -> |    last good or| 
+|                |         |    default fw  |
++——————————————-—+         +———————————————-+
+
 
 ```
